@@ -1,0 +1,95 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+  <meta name="theme-color" content="#060e20">
+  <title>圣诞奇境 · Merry Christmas</title>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 30 30'%3E%3Ctext y='25' font-size='26' fill='%23ffe0a1'%3E%E2%9D%84%3C/text%3E%3C/svg%3E">
+  <link rel="preconnect" href="https://unpkg.com" crossorigin>
+  <link rel="stylesheet" href="./style.css">
+  <link rel="stylesheet" href="./surprises.css">
+  <script type="importmap">
+    {"imports":{"three":"https://unpkg.com/three@0.171.0/build/three.module.min.js","three/addons/":"https://unpkg.com/three@0.171.0/examples/jsm/"}}
+  </script>
+  <link rel="modulepreload" href="./scene.js">
+</head>
+<body>
+  <svg xmlns="http://www.w3.org/2000/svg" aria-hidden="true" id="symbols">
+    <defs>
+      <symbol id="i-snow" viewBox="0 0 40 40">
+        <g id="crystal"><path d="M20 1v38M15 5l5 5 5-5M15 35l5-5 5 5M17.6 2.6 20 5l2.4-2.4M17.6 37.4 20 35l2.4 2.4"/></g>
+        <use href="#crystal" transform="rotate(60 20 20)"/><use href="#crystal" transform="rotate(-60 20 20)"/>
+        <path d="m20 13.5 5.6 3.2v6.6L20 26.5l-5.6-3.2v-6.6Z"/>
+      </symbol>
+      <symbol id="i-arrow" viewBox="0 0 24 24"><path d="m6 9 6 6 6-6"/></symbol>
+      <symbol id="i-close" viewBox="0 0 24 24"><path d="m6 6 12 12M6 18 18 6"/></symbol>
+      <symbol id="i-camera" viewBox="0 0 24 24"><rect x="2" y="5" width="14" height="14" rx="3"/><path d="m16 10 5.1-3.2a.6.6 0 0 1 .9.5v9.4a.6.6 0 0 1-.9.5L16 14Z"/></symbol>
+      <symbol id="i-off" viewBox="0 0 24 24"><path d="M3 3l18 18M9 5h4a3 3 0 0 1 3 3v3m0-1 6-3.5v11l-3-1.8M4 5.2A3 3 0 0 0 2 8v8a3 3 0 0 0 3 3h8a3 3 0 0 0 2.9-2"/></symbol>
+      <symbol id="i-full" viewBox="0 0 24 24"><path d="M9 4H4v5m11-5h5v5M4 15v5h5m6 0h5v-5"/></symbol>
+      <symbol id="i-exit" viewBox="0 0 24 24"><path d="M4 9h5V4m6 0v5h5M4 15h5v5m6 0v-5h5"/></symbol>
+      <symbol id="i-muted" viewBox="0 0 24 24"><path d="M10.6 4.5 5.5 9H2v6h3.5l5.1 4.5zM16 9.5l5 5m0-5-5 5"/></symbol>
+      <symbol id="i-audio" viewBox="0 0 24 24"><path d="M10.6 4.5 5.5 9H2v6h3.5l5.1 4.5zM15 8q4 4 0 8m3-11q7 7 0 14"/></symbol>
+      <symbol id="i-gift" viewBox="0 0 24 24"><rect x="2" y="8" width="20" height="4.5" rx="1"/><path d="M4 12.5V21h16v-8.5M12 8v13m0-13Q10 0 6 3C2 7 9 8 12 8Zm0 0q2-8 6-5c4 4-3 5-6 5Z"/></symbol>
+      <symbol id="i-open" viewBox="0 0 32 32"><path d="M10 17V7a1.9 1.9 0 0 1 3.8 0v6.9V4.4a1.9 1.9 0 1 1 3.8 0v9-7.8a1.9 1.9 0 0 1 3.8 0v8.8-5.5a1.9 1.9 0 0 1 3.8 0V19c0 7-3.6 10-9 10-4.1 0-6.3-2.3-8-5l-4.5-7.5c-1.3-2.6 1.3-4.1 3-2.4l4.8 5.1"/></symbol>
+      <symbol id="i-fist" viewBox="0 0 32 32"><path d="M6 15V9a2.5 2.5 0 0 1 5 0v3.8-6a2.5 2.5 0 1 1 5 0v5.5-6a2.5 2.5 0 1 1 5 0v6.5V9a2.5 2.5 0 1 1 5 0v9c0 6.2-3 10.2-9.5 10.2s-10.3-2.6-11.1-8L5 16.4a2.7 2.7 0 0 1 2.7-3.1H15c3.3 0 3.3 4.4.2 4.6l-4 .2c2.3 1 3.6 2.4 3.8 4.3M17 13c1.2 2.8 4 1.9 4-.2.5 3.2 4.6 2.7 5 .2"/></symbol>
+      <symbol id="i-pinch" viewBox="0 0 32 32"><path d="m13.5 17-6.8-5c-2.4-1.7-4.4 1.3-2.6 3.2L13 25q4 4.4 9.1 2.6c3.1-1.1 5-4.3 5-8.7v-6.7a2 2 0 1 0-4 0v2.5-5.2a2 2 0 1 0-4 0v3.4-5a2 2 0 1 0-4 0v4.3L12 6c-1.3-2.5-3.1-2.9-5.6-1.9L3.5 5.4C1 6.5 2.1 9.7 4.5 9l4-1 5 9Z"/></symbol>
+      <symbol id="i-swipe" viewBox="0 0 32 32"><g transform="translate(3,6.5) scale(.8) rotate(-13 16 16)"><use href="#i-open"/></g><path d="m4 8 3.5-4M4 8l5 1m19-1-3.5-4M28 8l-5 1M4 8q12-8 24 0"/></symbol>
+      <symbol id="i-both" viewBox="0 0 40 32"><g transform="translate(-1,7) scale(.51 .76) rotate(-9 16 16)"><use href="#i-open"/></g><g transform="translate(41,7) scale(-.51 .76) rotate(-9 16 16)"><use href="#i-open"/></g><path d="M20 2v4m-6-2 2 3m10-3-2 3"/></symbol>
+      <symbol id="i-star" viewBox="0 0 24 24"><path fill="currentColor" stroke="none" d="M12 0Q13 11 23 12 13 13 12 24 11 13 1 12 11 11 12 0Z"/></symbol>
+    </defs>
+  </svg>
+  <main id="world">
+    <canvas id="stage" aria-label="夜空下的三维圣诞树。拖动旋转，点选雪花挂饰查看惊喜。"></canvas>
+    <header>
+      <div class="brand"><svg><use href="#i-snow"/></svg>圣诞奇境</div>
+      <div class="tools">
+        <button class="glass guide-toggle" id="guideToggle" aria-expanded="false" aria-controls="guide">
+          <svg><use href="#i-open"/></svg><span>手势图例</span><svg class="arrow"><use href="#i-arrow"/></svg>
+        </button>
+        <button class="glass round" id="sound" aria-label="开启音效" title="开启音效" aria-pressed="false"><svg><use href="#i-muted"/></svg></button>
+        <button class="glass round" id="fullscreen" aria-label="全屏" title="全屏"><svg><use href="#i-full"/></svg></button>
+      </div>
+      <section id="guide" class="panel" hidden>
+        <h2>手势图例</h2>
+        <div id="legend"></div>
+        <p>也可以点击下方手势，或按数字键 1–5。拖动可旋转树，点选雪花挂饰可查看祝福。</p>
+        <p>在 5 秒内依次做出图鉴中的手势，即可解锁彩蛋。摄像头画面仅在本机处理。</p>
+      </section>
+    </header>
+    <section id="greeting">
+      <h1 lang="en"><span>Merry</span><span>Christmas</span><i></i><i></i><i></i></h1>
+      <div class="ornate" aria-hidden="true"><b></b><svg><use href="#i-star"/></svg><b></b></div>
+      <p>用手势，点亮圣诞惊喜</p>
+      <button id="start"><svg><use href="#i-camera"/></svg><span>开启摄像头</span></button>
+    </section>
+    <div id="loading" role="status"><svg><use href="#i-snow"/></svg><span>正在点亮圣诞树…</span></div>
+    <button id="album" class="glass" aria-haspopup="dialog">
+      <svg><use href="#i-gift"/></svg><span>惊喜图鉴</span><strong><span id="count">0</span> / 12</strong><svg class="arrow"><use href="#i-arrow"/></svg>
+    </button>
+    <section id="controls" aria-label="模拟手势">
+      <div id="sequence" hidden></div>
+      <div class="glass" id="dock"></div>
+    </section>
+    <button class="camera" id="camera" aria-label="开启摄像头">
+      <video autoplay muted playsinline disablepictureinpicture></video><canvas></canvas>
+      <span id="camInfo"><svg><use href="#i-off"/></svg><span id="camText">摄像头未开启</span></span>
+      <i></i><i></i><i></i><i></i>
+    </button>
+    <section id="card" class="panel" hidden aria-live="polite">
+      <button class="x" id="closeCard" aria-label="关闭卡片"><svg><use href="#i-close"/></svg></button>
+      <small id="cardType"></small><h2 id="cardTitle"></h2>
+      <div id="cardBody"></div><div id="cardSteps"></div>
+    </section>
+    <section id="preview" hidden><h2>全部惊喜预览</h2><div></div></section>
+    <div id="toast" role="status" hidden></div>
+    <dialog class="panel" id="gallery" aria-labelledby="galleryTitle">
+      <button class="x" aria-label="关闭图鉴"><svg><use href="#i-close"/></svg></button>
+      <h2 id="galleryTitle">惊喜图鉴</h2>
+      <p>选择一枚挂饰，在 5 秒内依次完成手势。已点亮的彩蛋可以重播。</p>
+      <div id="catalog"></div>
+    </dialog>
+  </main>
+  <script type="module" src="./main.js"></script>
+</body>
+</html>
