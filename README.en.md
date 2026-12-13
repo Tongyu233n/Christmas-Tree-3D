@@ -2,6 +2,8 @@
 
 [简体中文](./README.md) · English
 
+**[Try the live demo](https://tongyu233n.github.io/Christmas-Tree-3D/)** · Open the link in your browser. No Python installation or camera required.
+
 Wave to spin the tree, open your palm to reveal a holiday wish, or raise both hands to make it rain presents. Three.js generates the four tiers of branches, 200 lights and 12 snowflake ornaments in the browser. MediaPipe tracks your hands locally.
 
 **Try it without a camera** by pressing **1 → 2 → 3** within five seconds. A little snowman will wave back.
